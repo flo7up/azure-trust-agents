@@ -10,6 +10,7 @@ if [ -z "$(az account show)" ]; then
   az login --use-device-code
 fi
 
+
 # Get the resource group name from the script parameter named resource-group
 resourceGroupName=""
 
