@@ -42,8 +42,7 @@ def check_environment():
     required_vars = [
         "AI_FOUNDRY_PROJECT_ENDPOINT",
         "MODEL_DEPLOYMENT_NAME",
-        "COSMOS_ENDPOINT",
-        "COSMOS_KEY"
+        "COSMOS_ENDPOINT"
     ]
     
     missing_vars = []
