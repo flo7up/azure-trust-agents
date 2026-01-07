@@ -43,7 +43,7 @@ from typing_extensions import Never
 from agent_framework import WorkflowBuilder, WorkflowContext, WorkflowOutputEvent, executor, ChatAgent, HostedMCPTool
 from agent_framework.azure import AzureAIAgentClient, AzureOpenAIResponsesClient
 from azure.identity.aio import AzureCliCredential
-from azure.identity import AzureCliCredential as SyncAzureCliCredential
+from azure.identity import AzureCliCredential as SyncAzureCliCredential, DefaultAzureCredential
 from azure.cosmos import CosmosClient
 from dotenv import load_dotenv
 from pydantic import BaseModel
@@ -61,10 +61,9 @@ from telemetry import (
 # Load environment variables
 load_dotenv(override=True)
 
-# Initialize Cosmos DB connection
+# Initialize Cosmos DB connection with Azure AD authentication
 cosmos_endpoint = os.environ.get("COSMOS_ENDPOINT")
-cosmos_key = os.environ.get("COSMOS_KEY")
-cosmos_client = CosmosClient(cosmos_endpoint, cosmos_key)
+cosmos_client = CosmosClient(cosmos_endpoint, credential=DefaultAzureCredential())
 database = cosmos_client.get_database_client("FinancialComplianceDB")
 customers_container = database.get_container_client("Customers")
 transactions_container = database.get_container_client("Transactions")
